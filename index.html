@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<title>GYMOS — Tu plataforma de entrenamiento</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#05050d;--acc:#b9ff4b;--acc2:#4bffc8;--acc3:#ff6b4b;--acc4:#4b9fff;
+  --gl:rgba(255,255,255,.035);--glb:rgba(255,255,255,.07);
+  --txt:#f4f4f8;--txt2:#8888aa;--txt3:#44445a;--r:14px;
+}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;position:relative}
+.bg-c{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(110px);opacity:.13}
+.o1{width:700px;height:700px;background:radial-gradient(circle,#b9ff4b,transparent);top:-250px;right:-150px;animation:d1 16s ease-in-out infinite alternate}
+.o2{width:550px;height:550px;background:radial-gradient(circle,#4bffc8,transparent);bottom:-200px;left:-120px;animation:d2 20s ease-in-out infinite alternate}
+.o3{width:350px;height:350px;background:radial-gradient(circle,#ff6b4b,transparent);top:45%;left:35%;animation:d3 13s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(-100px,70px)}}
+@keyframes d2{to{transform:translate(70px,-90px)}}
+@keyframes d3{to{transform:translate(-50px,50px)}}
+.grid-ov{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:64px 64px}
+.app{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 1.25rem 5rem}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 0 0;flex-wrap:wrap;gap:1rem}
+.logo{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:4px}
+.logo em{color:var(--acc);font-style:normal}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.nl{padding:7px 13px;border-radius:8px;font-size:12px;font-weight:500;color:var(--txt2);cursor:pointer;transition:all .2s;border:1px solid transparent}
+.nl:hover,.nl.on{color:var(--txt);background:var(--gl);border-color:var(--glb)}
+.nav-r{display:flex}
+.lang-w{position:relative}
+.lang-cur{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--txt2);cursor:pointer;padding:7px 13px;border-radius:8px;border:1px solid var(--glb);background:var(--gl);letter-spacing:1px}
+.lang-dd{position:absolute;top:calc(100% + 8px);right:0;background:#10101e;border:1px solid var(--glb);border-radius:10px;overflow:hidden;min-width:140px;z-index:200;display:none;box-shadow:0 24px 48px rgba(0,0,0,.7)}
+.lang-dd.open{display:block;animation:fin .15s ease}
+@keyframes fin{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.lang-o{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:13px;cursor:pointer;transition:background .15s;color:var(--txt2)}
+.lang-o:hover,.lang-o.on{background:rgba(185,255,75,.07);color:var(--txt)}
+.lang-o.on .lon{color:var(--acc)}
+.page{display:none}.page.on{display:block}
+.tick-wrap{padding:2.2rem 0 1.8rem}
+.tick-pre{font-size:10px;letter-spacing:3px;color:var(--txt3);margin-bottom:.5rem;font-weight:600;text-transform:uppercase}
+.tick-main{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,5vw,3rem);font-weight:800;line-height:1.1}
+.tick-s{color:var(--txt2);font-weight:400}
+.tick-d{color:var(--acc);border-right:3px solid var(--acc);padding-right:3px;animation:blk 1.1s step-end infinite}
+@keyframes blk{50%{border-color:transparent}}
+.gc{background:var(--gl);border:1px solid var(--glb);border-radius:var(--r);padding:1.25rem;backdrop-filter:blur(20px);position:relative;overflow:hidden;margin-bottom:12px}
+.gc::before{content:'';position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(135deg,rgba(255,255,255,.03),transparent);pointer-events:none}
+.ctag{font-size:10px;letter-spacing:2.5px;color:var(--txt3);text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:6px;margin-bottom:1rem}
+.ctag i{color:var(--acc);font-size:13px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:620px){.g3{grid-template-columns:1fr}}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:8px 15px;border-radius:9px;border:1px solid var(--glb);background:transparent;color:var(--txt2);font-size:12px;font-weight:500;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:rgba(185,255,75,.3);color:var(--txt)}
+.chip.on{background:rgba(185,255,75,.12);border-color:rgba(185,255,75,.45);color:var(--acc)}
+.chip.goal-fat.on{background:rgba(255,107,75,.1);border-color:rgba(255,107,75,.4);color:var(--acc3)}
+.chip.goal-mant.on{background:rgba(75,159,255,.1);border-color:rgba(75,159,255,.4);color:var(--acc4)}
+.bbtn{width:100%;padding:13px;border-radius:11px;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;letter-spacing:1.5px;cursor:pointer;border:none;transition:all .22s;display:flex;align-items:center;justify-content:center;gap:8px}
+.bbtn.primary{background:var(--acc);color:#000}.bbtn.primary:hover{background:#ceff6a}
+.bbtn.secondary{background:var(--gl);color:var(--txt);border:1px solid var(--glb)}.bbtn.secondary:hover{border-color:rgba(185,255,75,.4)}
+.bbtn.chat{background:rgba(75,255,200,.1);color:var(--acc2);border:1px solid rgba(75,255,200,.3)}.bbtn.chat:hover{background:rgba(75,255,200,.18)}
+.meta-desc{font-size:12px;color:var(--txt2);padding:10px 13px;background:rgba(255,255,255,.025);border-radius:9px;border-left:2px solid var(--acc);margin-bottom:14px;line-height:1.6;display:none}
+.rout-block{background:rgba(255,255,255,.025);border-radius:10px;padding:1rem;margin-top:12px}
+.rout-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.rout-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700}
+.rout-badge{font-size:10px;font-weight:600;padding:4px 10px;border-radius:6px;letter-spacing:1px;text-transform:uppercase}
+.rout-ex{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);transition:opacity .3s}
+.rout-ex:last-child{border:none}
+.rout-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--txt3);min-width:22px}
+.rout-name{flex:1;font-size:13px;font-weight:500}
+.rout-chk{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--txt3);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;transition:all .22s;font-size:12px}
+.rout-chk.done{background:var(--acc2);border-color:var(--acc2);color:#000}
+.prog-wrap{display:flex;align-items:center;gap:10px;margin-top:10px}
+.prog-bg{height:4px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;flex:1}
+.prog-fg{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .5s}
+.week-days-sel{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+.wd{border-radius:9px;background:var(--gl);border:1px solid var(--glb);padding:10px 4px;text-align:center;cursor:pointer;transition:all .25s;min-width:0}
+.wd:hover{border-color:rgba(185,255,75,.35);transform:translateY(-1px)}
+.wd.on{background:rgba(185,255,75,.12);border-color:rgba(185,255,75,.5);transform:translateY(-2px)}
+.wd-n{font-size:9px;color:var(--txt3);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.wd-ico{font-size:14px;color:var(--txt3);margin:2px 0}
+.wd.on .wd-ico{color:var(--acc)}
+.week-plan{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.wday-card{background:rgba(255,255,255,.025);border:1px solid var(--glb);border-radius:10px;overflow:hidden;transition:all .25s}
+.wday-card.rest{opacity:.55}
+.wday-hdr{display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;transition:background .2s}
+.wday-hdr:hover{background:rgba(255,255,255,.03)}
+.wday-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.wday-label{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;flex:1}
+.wday-muscle{font-size:11px;color:var(--txt2)}
+.wday-badge{font-size:9px;font-weight:600;padding:3px 9px;border-radius:5px;letter-spacing:1px;text-transform:uppercase}
+.wday-chevron{font-size:14px;color:var(--txt3);transition:transform .25s}
+.wday-chevron.open{transform:rotate(180deg)}
+.wday-exs{display:none;padding:0 14px 12px;border-top:1px solid rgba(255,255,255,.04)}
+.wday-exs.open{display:block}
+.wday-ex{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:12px}
+.wday-ex:last-child{border:none}
+.wday-ex-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--txt3);min-width:18px}
+.wday-ex-chk{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--txt3);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;transition:all .2s;font-size:10px}
+.wday-ex-chk.done{background:var(--acc2);border-color:var(--acc2);color:#000}
+.tdisp{font-family:'JetBrains Mono',monospace;font-size:4rem;font-weight:700;text-align:center;letter-spacing:4px;line-height:1;color:var(--txt);margin:.4rem 0 1.1rem;transition:color .3s}
+.tdisp.run{color:var(--acc2)}.tdisp.pau{color:var(--acc3)}
+.tb-row{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.tbtn{display:flex;align-items:center;gap:6px;padding:9px 18px;border-radius:9px;border:1px solid var(--glb);background:var(--gl);color:var(--txt);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.tbtn.go{background:var(--acc);color:#000;border-color:var(--acc);font-weight:600}.tbtn.go:hover{background:#ceff6a}
+.tbtn.rs{border-color:rgba(255,107,75,.4);color:var(--acc3)}
+.pre-row{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.pbtn{padding:6px 13px;border-radius:6px;border:1px solid var(--glb);background:transparent;color:var(--txt2);font-size:11px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .2s}
+.pbtn:hover{border-color:rgba(75,255,200,.4);color:var(--acc2)}
+.pbtn.on{border-color:rgba(75,255,200,.5);color:var(--acc2);background:rgba(75,255,200,.07)}
+.cust-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cust-lbl{font-size:11px;color:var(--txt3);letter-spacing:1px;text-transform:uppercase}
+.cust-inp{background:rgba(255,255,255,.04);border:1px solid var(--glb);border-radius:9px;color:var(--txt);font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;padding:8px 12px;outline:none;width:70px;text-align:center;transition:border .2s}
+.cust-inp:focus{border-color:rgba(185,255,75,.5)}
+.mode-toggle{display:flex;background:rgba(255,255,255,.04);border:1px solid var(--glb);border-radius:7px;overflow:hidden;margin-top:10px;width:fit-content}
+.mt-opt{padding:6px 14px;font-size:11px;cursor:pointer;color:var(--txt2);transition:all .2s;font-weight:500}
+.mt-opt.on{background:rgba(185,255,75,.1);color:var(--acc);font-weight:600}
+.imc-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(max-width:460px){.imc-form{grid-template-columns:1fr}}
+.inp-f{display:flex;flex-direction:column;gap:5px}
+.inp-lbl{font-size:10px;color:var(--txt3);letter-spacing:1px;text-transform:uppercase}
+.inp{background:rgba(255,255,255,.04);border:1px solid var(--glb);border-radius:9px;color:var(--txt);font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;padding:9px 12px;outline:none;width:100%;transition:border .2s}
+.inp:focus{border-color:rgba(185,255,75,.5)}
+.sel-inp{background:rgba(255,255,255,.04);border:1px solid var(--glb);border-radius:9px;color:var(--txt);font-size:13px;padding:9px 12px;outline:none;width:100%;transition:border .2s;cursor:pointer}
+.sel-inp:focus{border-color:rgba(185,255,75,.5)}
+.sel-inp option{background:#10101e}
+.imc-result{padding:16px;background:rgba(255,255,255,.025);border-radius:12px}
+.imc-top{display:flex;align-items:center;gap:20px;margin-bottom:14px}
+.imc-big{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;line-height:1}
+.imc-cat{font-size:14px;font-weight:600;margin-bottom:3px}
+.imc-msg{font-size:12px;color:var(--txt2);line-height:1.5}
+.imc-bar{height:8px;border-radius:4px;background:linear-gradient(90deg,#4b9fff 0%,#b9ff4b 35%,#ffc84b 68%,#ff6b4b 100%);position:relative;margin-bottom:6px}
+.imc-marker{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--txt);border:2px solid var(--bg);transform:translateX(-50%);transition:left .6s}
+.imc-range-labels{display:flex;justify-content:space-between;font-size:9px;color:var(--txt3)}
+.ctx-note{font-size:11px;color:var(--txt3);margin-top:10px;line-height:1.6;padding:10px 12px;background:rgba(255,255,255,.02);border-radius:8px;border-left:2px solid rgba(185,255,75,.3)}
+.chat-msgs{height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;padding-right:4px}
+.msg{max-width:82%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.55}
+.msg.bot{background:rgba(255,255,255,.055);border:1px solid var(--glb);color:var(--txt);align-self:flex-start;border-bottom-left-radius:3px}
+.msg.user{background:rgba(185,255,75,.12);border:1px solid rgba(185,255,75,.25);color:var(--acc);align-self:flex-end;border-bottom-right-radius:3px}
+.chat-opts-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.copt{padding:7px 13px;border-radius:8px;border:1px solid var(--glb);background:var(--gl);color:var(--txt2);font-size:12px;cursor:pointer;transition:all .2s}
+.copt:hover{border-color:rgba(185,255,75,.4);color:var(--acc)}
+.chat-inp-row{display:flex;gap:8px}
+.chat-inp{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--glb);border-radius:9px;color:var(--txt);font-size:13px;padding:9px 13px;outline:none;font-family:'Inter',sans-serif;transition:border .2s}
+.chat-inp:focus{border-color:rgba(185,255,75,.5)}
+.chat-send{padding:9px 16px;border-radius:9px;background:var(--acc);color:#000;font-weight:600;font-size:13px;cursor:pointer;border:none;transition:background .2s}
+.chat-send:hover{background:#ceff6a}
+.contact-hero{padding:2.5rem 0 2rem;text-align:center}
+.c-pre{font-size:10px;letter-spacing:3px;color:var(--txt3);text-transform:uppercase;margin-bottom:.7rem}
+.c-title{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,6vw,3.5rem);font-weight:800;line-height:1.1;margin-bottom:.8rem}
+.c-title em{color:var(--acc);font-style:normal}
+.c-sub{color:var(--txt2);font-size:14px;line-height:1.7;max-width:520px;margin:0 auto 2rem}
+.contact-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.c-btn{display:flex;align-items:center;gap:10px;padding:14px 24px;border-radius:12px;font-size:14px;font-weight:600;text-decoration:none;transition:all .22s;border:1px solid transparent}
+.c-btn.wa{background:rgba(75,255,200,.12);border-color:rgba(75,255,200,.35);color:var(--acc2)}.c-btn.wa:hover{background:rgba(75,255,200,.2)}
+.c-btn.mail{background:var(--gl);border-color:var(--glb);color:var(--txt)}.c-btn.mail:hover{border-color:rgba(185,255,75,.4);color:var(--acc)}
+.c-btn i{font-size:20px}
+.dev-divider{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
+.dev-line{flex:1;height:1px;background:var(--glb)}
+.dev-tag-lbl{font-size:10px;letter-spacing:2px;color:var(--txt3);text-transform:uppercase;white-space:nowrap}
+.dev-card{background:var(--gl);border:1px solid var(--glb);border-radius:var(--r);padding:1.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.dev-avatar{width:56px;height:56px;border-radius:14px;background:rgba(185,255,75,.1);border:1px solid rgba(185,255,75,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--acc)}
+.dev-info{flex:1;min-width:200px}
+.dev-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.3rem}
+.dev-role{font-size:12px;color:var(--txt2);margin-bottom:.8rem;line-height:1.5}
+.dev-links{display:flex;gap:8px;flex-wrap:wrap}
+.dlink{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--glb);color:var(--txt2);font-size:12px;text-decoration:none;transition:all .2s}
+.dlink:hover{border-color:rgba(185,255,75,.4);color:var(--acc)}
+.copy-line{font-size:11px;color:var(--txt3);text-align:center;margin-top:2rem;padding-top:1rem;border-top:1px solid var(--glb)}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(60px);background:#111120;border:1px solid rgba(185,255,75,.3);border-radius:10px;padding:11px 20px;font-size:13px;font-weight:500;color:var(--acc);z-index:999;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--txt3);border-radius:2px}
+
+/* ===== RESPONSIVE IMPROVEMENTS ===== */
+/* Desktop: use full width better, 2-col layout for main content */
+@media(min-width:980px){
+  .app{max-width:1100px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .desktop-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .desktop-2col .gc{margin-bottom:0}
+}
+@media(min-width:1200px){
+  .app{max-width:1200px;padding:0 2.5rem 5rem}
+}
+/* Tablet */
+@media(max-width:768px){
+  .tick-wrap{padding:1.5rem 0 1.2rem}
+  .tick-main{font-size:clamp(1.6rem,5vw,2.4rem)}
+  .g3{grid-template-columns:1fr 1fr}
+}
+/* Mobile */
+@media(max-width:480px){
+  .app{padding:0 1rem 4rem}
+  nav{padding:1rem 0 0}
+  .g3{grid-template-columns:1fr}
+  .tick-wrap{padding:1.2rem 0 1rem}
+  .nl{padding:6px 10px;font-size:11px}
+  .tdisp{font-size:3rem}
+  .week-days-sel{gap:4px}
+  .wd{padding:8px 2px}
+  .wd-n{font-size:8px;letter-spacing:.5px}
+}
+/* HERO VIDEO */
+.hero-video-wrap{position:relative;border-radius:var(--r);overflow:hidden;margin-bottom:12px;height:180px;background:#0a0a14}
+@media(min-width:768px){.hero-video-wrap{height:240px}}
+@media(min-width:1024px){.hero-video-wrap{height:280px}}
+.hero-video{width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,5,13,.8) 0%,rgba(5,5,13,.3) 100%);display:flex;flex-direction:column;justify-content:center;padding:1.5rem 2rem}
+.hero-eyebrow{font-size:9px;letter-spacing:3px;color:var(--acc);text-transform:uppercase;font-weight:600;margin-bottom:.5rem}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(1.4rem,4vw,2.2rem);font-weight:800;line-height:1.1;color:var(--txt);margin-bottom:.4rem}
+.hero-title em{color:var(--acc);font-style:normal}
+.hero-sub{font-size:12px;color:var(--txt2);max-width:400px}
+
+</style>
+</head>
+<body>
+<div class="bg-c"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div class="grid-ov"></div>
+<div class="toast" id="toast"></div>
+<div class="app">
+
+<nav>
+  <div class="logo">GYM<em>OS</em></div>
+  <div class="nav-links" id="navLinks"></div>
+  <div class="nav-r">
+    <div class="lang-w">
+      <div class="lang-cur" onclick="tDD()"><span id="flagD">ES</span><i class="ti ti-chevron-down" style="font-size:11px" aria-hidden="true"></i></div>
+      <div class="lang-dd" id="langDD">
+        <div class="lang-o on" onclick="setL('es')"><span>ES</span><span class="lon">Español</span></div>
+        <div class="lang-o" onclick="setL('en')"><span>EN</span><span class="lon">English</span></div>
+        <div class="lang-o" onclick="setL('fr')"><span>FR</span><span class="lon">Français</span></div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="page on" id="pg-rutinas">
+  <div class="tick-wrap" style="padding:1.4rem 0 1rem">
+    <div class="tick-pre" id="tPre">HOY ENTRENAS</div>
+    <div class="tick-main"><span class="tick-s" id="tStat">Hora de </span><span class="tick-d" id="tDyn">construir tu mejor versión</span></div>
+  </div>
+  <!-- HERO VIDEO BANNER -->
+  <div class="hero-video-wrap">
+    <video class="hero-video" autoplay muted loop playsinline poster="">
+      <source src="https://videos.pexels.com/video-files/4990464/4990464-uhd_2560_1440_25fps.mp4" type="video/mp4"/>
+    </video>
+    <div class="hero-overlay">
+      <div class="hero-eyebrow">GYMOS — Tu plataforma de entrenamiento</div>
+      <div class="hero-title">Entrena con <em>propósito</em></div>
+      <div class="hero-sub">Rutinas adaptadas a tu objetivo, seguimiento en tiempo real y análisis corporal personalizado.</div>
+    </div>
+  </div>
+
+  <div class="g3" style="margin-bottom:12px">
+    <div class="gc" style="margin:0"><div class="ctag"><i class="ti ti-bolt" aria-hidden="true"></i><span id="lo1">Rutina diaria</span></div><div style="font-size:12px;color:var(--txt2);margin-bottom:12px" id="ld1">Elige tu meta y grupo muscular</div><button class="bbtn primary" style="padding:10px;font-size:12px" onclick="showMode('diaria')" id="lb1">Generar</button></div>
+    <div class="gc" style="margin:0"><div class="ctag"><i class="ti ti-calendar-week" aria-hidden="true"></i><span id="lo2">Rutina semanal</span></div><div style="font-size:12px;color:var(--txt2);margin-bottom:12px" id="ld2">Selecciona días y genera automáticamente</div><button class="bbtn secondary" style="padding:10px;font-size:12px" onclick="showMode('semanal')" id="lb2">Planificar</button></div>
+    <div class="gc" style="margin:0"><div class="ctag"><i class="ti ti-message-circle-2" aria-hidden="true"></i><span id="lo3">Personalizada</span></div><div style="font-size:12px;color:var(--txt2);margin-bottom:12px" id="ld3">Asistente de entrenamiento</div><button class="bbtn chat" style="padding:10px;font-size:12px" onclick="showMode('chat')" id="lb3">Abrir</button></div>
+  </div>
+  <div id="modeDiaria" style="display:none">
+    <div class="gc">
+      <div class="ctag"><i class="ti ti-target" aria-hidden="true"></i><span id="lblMeta">Tu objetivo</span></div>
+      <div class="chip-row" id="metaChips"></div>
+      <div id="metaDesc" class="meta-desc"></div>
+      <div class="ctag" style="margin-top:4px"><i class="ti ti-dumbbell" aria-hidden="true"></i><span id="lblMuscle">Grupo muscular</span></div>
+      <div class="chip-row" id="muscleChips"></div>
+      <button class="bbtn primary" onclick="genRoutine()" id="genBtn">GENERAR RUTINA</button>
+      <div id="routOut" style="display:none">
+        <div class="rout-block"><div class="rout-hdr"><div class="rout-title" id="routTitle"></div><div class="rout-badge" id="routBadge"></div></div><div id="routList"></div></div>
+        <div class="prog-wrap"><div class="prog-bg"><div class="prog-fg" id="rProg" style="width:0%"></div></div><span style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--acc)" id="rProgTxt">0/0</span></div>
+      </div>
+    </div>
+  </div>
+  <div id="modeSemanal" style="display:none">
+    <div class="gc">
+      <div class="ctag"><i class="ti ti-target" aria-hidden="true"></i><span id="lblMetaWeek">Objetivo del plan</span></div>
+      <div class="chip-row" id="metaWeekChips"></div>
+      <div class="ctag"><i class="ti ti-calendar-week" aria-hidden="true"></i><span id="lblWeekTitle">Días de entrenamiento</span></div>
+      <p style="font-size:12px;color:var(--txt2);margin-bottom:12px" id="lblWeekSub">Selecciona los días que vas a entrenar. La rutina se genera automáticamente.</p>
+      <div class="week-days-sel" id="weekDaysSel"></div>
+      <div id="weekPlanOut"></div>
+    </div>
+  </div>
+  <div id="modeChat" style="display:none">
+    <div class="gc">
+      <div class="ctag"><i class="ti ti-robot" aria-hidden="true"></i><span id="lblChatT">Asistente de entrenamiento</span></div>
+      <div class="chat-msgs" id="chatMsgs"></div>
+      <div class="chat-opts-row" id="chatOpts"></div>
+      <div class="chat-inp-row">
+        <input class="chat-inp" id="chatInp" placeholder="Escribe aquí..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+        <button class="chat-send" onclick="sendMsg()" id="chatSend">Enviar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="pg-tiempo">
+  <div class="tick-wrap">
+    <div class="tick-pre" id="t2Pre">CONTROL DE TIEMPO</div>
+    <div class="tick-main" style="font-size:clamp(1.8rem,4vw,2.6rem)"><span class="tick-s" id="t2Stat">Gestiona tu </span><span style="color:var(--acc)">descanso</span></div>
+  </div>
+  <div class="gc">
+    <div class="ctag"><i class="ti ti-clock" aria-hidden="true"></i><span id="lblTimer">Temporizador de descanso</span></div>
+    <div class="tdisp" id="tDisp">00:00</div>
+    <div class="pre-row">
+      <button class="pbtn" onclick="setP(30,this)">30s</button>
+      <button class="pbtn" onclick="setP(60,this)">1:00</button>
+      <button class="pbtn" onclick="setP(90,this)">1:30</button>
+      <button class="pbtn" onclick="setP(120,this)">2:00</button>
+      <button class="pbtn" onclick="setP(180,this)">3:00</button>
+      <button class="pbtn" onclick="setP(300,this)">5:00</button>
+    </div>
+    <div class="cust-row">
+      <span class="cust-lbl" id="lblCustom">Personalizado:</span>
+      <input class="cust-inp" type="number" id="custMin" placeholder="0" min="0" max="59"/>
+      <span style="color:var(--txt3);font-size:13px">min</span>
+      <input class="cust-inp" type="number" id="custSec" placeholder="0" min="0" max="59"/>
+      <span style="color:var(--txt3);font-size:13px">seg</span>
+      <button class="tbtn" onclick="setCustom()" style="padding:8px 14px;font-size:12px" id="setCustomBtn">Aplicar</button>
+    </div>
+    <div class="tb-row">
+      <button class="tbtn go" onclick="toggleTimer()"><i class="ti ti-player-play" id="pIco" aria-hidden="true"></i><span id="pTxt">Iniciar</span></button>
+      <button class="tbtn rs" onclick="resetTimer()"><i class="ti ti-refresh" aria-hidden="true"></i><span id="rTxt">Reset</span></button>
+    </div>
+    <div class="mode-toggle">
+      <div class="mt-opt on" id="mtDown" onclick="setTMode('down')">Cuenta regresiva</div>
+      <div class="mt-opt" id="mtCount" onclick="setTMode('count')">Cronómetro</div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="pg-cuerpo">
+  <div class="tick-wrap">
+    <div class="tick-pre" id="t3Pre">ANÁLISIS CORPORAL</div>
+    <div class="tick-main" style="font-size:clamp(1.8rem,4vw,2.6rem)"><span class="tick-s" id="t3Stat">Conoce tu </span><span style="color:var(--acc)">composición</span></div>
+  </div>
+  <div class="gc">
+    <div class="ctag"><i class="ti ti-scale" aria-hidden="true"></i><span id="lblIMC">Análisis corporal personalizado</span></div>
+    <div class="imc-form">
+      <div class="inp-f"><span class="inp-lbl" id="lPeso">Peso (kg)</span><input class="inp" type="number" id="inPeso" value="88" step="0.5" oninput="calcIMC()"/></div>
+      <div class="inp-f"><span class="inp-lbl" id="lAltura">Altura (cm)</span><input class="inp" type="number" id="inAltura" value="181" oninput="calcIMC()"/></div>
+      <div class="inp-f"><span class="inp-lbl" id="lEdad">Edad</span><input class="inp" type="number" id="inEdad" value="25" min="10" max="99" oninput="calcIMC()"/></div>
+      <div class="inp-f"><span class="inp-lbl" id="lSexo">Sexo biológico</span><select class="sel-inp" id="inSexo" onchange="calcIMC()"><option value="m">Masculino</option><option value="f">Femenino</option></select></div>
+      <div class="inp-f" style="grid-column:1/-1"><span class="inp-lbl" id="lFreq">Frecuencia de entrenamiento</span><select class="sel-inp" id="inFreq" onchange="calcIMC()"><option value="0">Sedentario</option><option value="1">1-2 días/semana</option><option value="2">3-4 días/semana</option><option value="3" selected>5-6 días/semana</option><option value="4">Todos los días (atleta)</option></select></div>
+    </div>
+    <div class="imc-result" id="imcResult"></div>
+  </div>
+</div>
+
+<div class="page" id="pg-contacto">
+  <div class="contact-hero">
+    <div class="c-pre" id="cPre">CONTACTO</div>
+    <div class="c-title">GYMOS <em>App</em></div>
+    <div class="c-sub" id="cSub">Plataforma de seguimiento de entrenamiento. Contáctanos para soporte, sugerencias o cualquier consulta sobre la aplicación.</div>
+    <div class="contact-btns">
+      <a class="c-btn wa" href="https://wa.me/573505686386" target="_blank"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i><div><div style="font-size:11px;opacity:.7;margin-bottom:1px" id="waLbl">WhatsApp</div><div>+57 350 568 6386</div></div></a>
+      <a class="c-btn mail" href="mailto:soporte@gymos.com"><i class="ti ti-mail" aria-hidden="true"></i><div><div style="font-size:11px;opacity:.7;margin-bottom:1px" id="mailLbl">Correo</div><div>soporte@gymos.com</div></div></a>
+    </div>
+  </div>
+  <div class="dev-divider"><div class="dev-line"></div><div class="dev-tag-lbl" id="devTagLbl">Desarrollado por</div><div class="dev-line"></div></div>
+  <div class="dev-card">
+    <div class="dev-avatar">DP</div>
+    <div class="dev-info">
+      <div class="dev-name">David Puentes López</div>
+      <div class="dev-role" id="devRole">Ingeniero de Sistemas y Telecomunicaciones · Desarrollo de plataformas digitales de alto impacto. Si te interesa una solución similar, escríbeme directamente.</div>
+      <div class="dev-links">
+        <a class="dlink" href="https://co.linkedin.com/in/david-puentes-lopez" target="_blank"><i class="ti ti-brand-linkedin" aria-hidden="true"></i>LinkedIn</a>
+        <a class="dlink" href="#" target="_blank"><i class="ti ti-briefcase" aria-hidden="true"></i><span id="portLbl">Portafolio</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="copy-line" id="copyLine">&copy; 2025 David Puentes López · Todos los derechos reservados</div>
+</div>
+
+</div>
+<script>
+const TR={es:{nav:['Rutinas','Tiempo','Cuerpo','Contacto'],tPre:'HOY ENTRENAS',tStat:'Hora de ',phrases:['construir tu mejor versión','romper tus límites','ser más fuerte','alcanzar tus metas','superar cada récord'],goals:[{key:'masa',label:'Ganar masa muscular',cls:'',desc:'Hipertrofia: volumen alto, cargas moderadas-altas (70-85% 1RM), descansos de 60-90s. Series: 4. Reps: 8-12.'},{key:'grasa',label:'Bajar grasa',cls:'goal-fat',desc:'Circuito metabólico: alta densidad de trabajo, poco descanso, ejercicios compuestos. Series: 3. Reps: 12-15.'},{key:'mant',label:'Mantenimiento',cls:'goal-mant',desc:'Balance fuerza/volumen. Intensidad moderada para mantener masa y funcionalidad. Series: 3. Reps: 10-12.'}],muscles:['Pecho','Espalda','Hombros','Bíceps','Tríceps','Piernas','Core','Full Body'],weekMuscleOrder:{1:['Pecho','Espalda','Piernas'],2:['Pecho','Espalda','Piernas','Hombros'],3:['Pecho','Espalda','Piernas','Hombros','Bíceps'],4:['Pecho','Espalda','Piernas','Hombros','Tríceps','Bíceps'],5:['Pecho','Espalda','Piernas','Hombros','Bíceps','Tríceps'],6:['Pecho','Espalda','Piernas','Hombros','Bíceps','Tríceps'],7:['Full Body','Pecho','Espalda','Piernas','Hombros','Bíceps','Tríceps']},restDay:'Descanso activo',restNote:'Movilidad y estiramientos suaves — 20-30 min',lblMeta:'Tu objetivo',lblMetaWeek:'Objetivo del plan',lblMuscle:'Grupo muscular',genBtn:'GENERAR RUTINA',lo1:'Rutina diaria',ld1:'Elige tu meta y grupo muscular',lb1:'Generar',lo2:'Rutina semanal',ld2:'Selecciona días y genera automáticamente',lb2:'Planificar',lo3:'Personalizada',ld3:'Asistente de entrenamiento',lb3:'Abrir',weekTitle:'Días de entrenamiento',weekSub:'Selecciona los días que vas a entrenar. La rutina se genera automáticamente.',weekDays:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],timer:'Temporizador de descanso',start:'Iniciar',pause:'Pausar',reset:'Reset',lblCustom:'Personalizado:',setCustomBtn:'Aplicar',modeDown:'Cuenta regresiva',modeCount:'Cronómetro',t2Pre:'CONTROL DE TIEMPO',t2Stat:'Gestiona tu ',t3Pre:'ANÁLISIS CORPORAL',t3Stat:'Conoce tu ',lPeso:'Peso (kg)',lAltura:'Altura (cm)',lEdad:'Edad',lSexo:'Sexo biológico',lFreq:'Frecuencia de entrenamiento',imcCats:['Bajo peso','Peso normal','Sobrepeso','Obesidad'],imcMsgs:{low:'Tu IMC indica bajo peso. Con alta frecuencia puede reflejar alta masa muscular. Considera aumentar calorías.',normal:'Tu composición está en rango saludable para tu perfil.',over:'Tu IMC indica sobrepeso, pero en personas con alta masa muscular esto es frecuente. Evalúa tu % de grasa.',obese:'Se recomienda consultar con un profesional de salud para un análisis detallado.'},cals:'Calorías de mantenimiento estimadas',tmrNote:'El IMC es un indicador general. En personas con alta masa muscular puede no reflejar la composición real.',cPre:'CONTACTO',cSub:'Plataforma de seguimiento de entrenamiento. Contáctanos para soporte, sugerencias o cualquier consulta.',waLbl:'WhatsApp',mailLbl:'Correo',devTagLbl:'Desarrollado por',devRole:'Ingeniero de Sistemas y Telecomunicaciones · Desarrollo de plataformas digitales de alto impacto. Si te interesa una solución similar, escríbeme directamente.',portLbl:'Portafolio',copy:'Todos los derechos reservados',chatT:'Asistente de entrenamiento',chatSend:'Enviar',chatInpPh:'Escribe aquí...',chatWelcome:'Hola. Soy tu asistente de entrenamiento. Cuéntame qué buscas y te ayudo.',chatOpts0:['Ganar músculo','Perder grasa','Más resistencia','Fuerza máxima','No sé por dónde empezar'],chatCtx:{muscle:'Para ganar músculo: volumen progresivo y proteína suficiente (1.6-2g/kg). ¿Tienes experiencia entrenando?',fat:'Para perder grasa: déficit calórico + fuerza para conservar músculo. ¿Cuántos días puedes entrenar?',endurance:'Para resistencia: rangos altos de reps (15-20), poco descanso, ejercicios compuestos.',strength:'Para fuerza máxima: cargas altas (85-95% 1RM), pocas reps (1-5), descansos largos.',start:'Lo mejor: 3 días/semana, ejercicios compuestos y cargas moderadas. ¿Tienes acceso a gimnasio?'},chatGym:'¿Dónde entrenas?',chatOpts1:['Gimnasio','Casa','Aire libre'],chatGymR:'Para gimnasio lo ideal es dividir por grupos musculares: Pecho+Tríceps, Espalda+Bíceps, Piernas+Core rotando.',chatHomeR:'Casa funciona muy bien con peso corporal y mancuernas: sentadillas, fondos, dominadas, plancha.',chatOutR:'Al aire libre los circuitos con barras de calistenia y peso corporal son muy completos.',chatDays:'¿Cuántos días tienes disponibles?',chatOpts2:['2-3 días','4 días','5-6 días'],chatOff:'Eso está fuera de mi área. Soy un asistente de entrenamiento y nutrición deportiva. ¿En qué del gym te puedo ayudar?',toastDone:'Entrenamiento completado',toastSerie:'Serie completada',toastBadTime:'Máximo 59 minutos',toastApplied:'Tiempo aplicado',toastNeedGoal:'Selecciona un objetivo primero',toastNeedMuscle:'Selecciona un grupo muscular',freqOpts:['Sedentario','1-2 días/semana','3-4 días/semana','5-6 días/semana','Todos los días (atleta)'],sexOpts:['Masculino','Femenino'],routBadges:{masa:'HIPERTROFIA',grasa:'QUEMA GRASA',mant:'MANTENIMIENTO'},routColors:{masa:'var(--acc)',grasa:'var(--acc3)',mant:'var(--acc4)'},routBadgeBg:{masa:'rgba(185,255,75,.15)',grasa:'rgba(255,107,75,.15)',mant:'rgba(75,159,255,.15)'},routDots:{masa:'#b9ff4b',grasa:'#ff6b4b',mant:'#4b9fff'}},en:{nav:['Routines','Timer','Body','Contact'],tPre:'TODAY YOU TRAIN',tStat:'Time to ',phrases:['build your best version','crush your limits','get stronger','reach your goals','beat every record'],goals:[{key:'masa',label:'Gain muscle mass',cls:'',desc:'Hypertrophy: high volume, moderate-high loads (70-85% 1RM), 60-90s rest. Sets: 4. Reps: 8-12.'},{key:'grasa',label:'Lose fat',cls:'goal-fat',desc:'Metabolic circuit: high density, minimal rest, compounds to maximize caloric expenditure. Sets: 3. Reps: 12-15.'},{key:'mant',label:'Maintenance',cls:'goal-mant',desc:'Strength/volume balance. Moderate intensity to maintain mass and functionality. Sets: 3. Reps: 10-12.'}],muscles:['Chest','Back','Shoulders','Biceps','Triceps','Legs','Core','Full Body'],weekMuscleOrder:{1:['Chest','Back','Legs'],2:['Chest','Back','Legs','Shoulders'],3:['Chest','Back','Legs','Shoulders','Biceps'],4:['Chest','Back','Legs','Shoulders','Triceps','Biceps'],5:['Chest','Back','Legs','Shoulders','Biceps','Triceps'],6:['Chest','Back','Legs','Shoulders','Biceps','Triceps'],7:['Full Body','Chest','Back','Legs','Shoulders','Biceps','Triceps']},restDay:'Active rest',restNote:'Mobility and light stretching — 20-30 min',lblMeta:'Your goal',lblMetaWeek:'Plan goal',lblMuscle:'Muscle group',genBtn:'GENERATE ROUTINE',lo1:'Daily routine',ld1:'Pick your goal and muscle group',lb1:'Generate',lo2:'Weekly routine',ld2:'Select days and auto-generate',lb2:'Plan',lo3:'Custom',ld3:'Training assistant',lb3:'Open',weekTitle:'Training days',weekSub:'Select the days you will train. The routine is generated automatically.',weekDays:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],timer:'Rest timer',start:'Start',pause:'Pause',reset:'Reset',lblCustom:'Custom:',setCustomBtn:'Set',modeDown:'Countdown',modeCount:'Stopwatch',t2Pre:'TIME CONTROL',t2Stat:'Manage your ',t3Pre:'BODY ANALYSIS',t3Stat:'Know your ',lPeso:'Weight (kg)',lAltura:'Height (cm)',lEdad:'Age',lSexo:'Biological sex',lFreq:'Training frequency',imcCats:['Underweight','Normal','Overweight','Obese'],imcMsgs:{low:'Your BMI suggests underweight. With high training frequency this may reflect high muscle mass. Consider increasing calories.',normal:'Your body composition is in a healthy range for your training profile.',over:'Your BMI suggests overweight, but in muscular individuals this is common. Consider assessing body fat %.',obese:'Consulting a health professional for detailed body composition analysis is recommended.'},cals:'Estimated maintenance calories',tmrNote:'BMI is a general indicator. In muscular individuals it may not reflect real body composition.',cPre:'CONTACT',cSub:'Workout tracking platform. Contact us for support, suggestions or any app queries.',waLbl:'WhatsApp',mailLbl:'Email',devTagLbl:'Developed by',devRole:'Systems & Telecommunications Engineer · High-impact digital platform development. Reach out if you want something similar.',portLbl:'Portfolio',copy:'All rights reserved',chatT:'Training assistant',chatSend:'Send',chatInpPh:'Type here...',chatWelcome:"Hey. I'm your training assistant. Tell me what you're looking for.",chatOpts0:['Build muscle','Lose fat','More endurance','Max strength','Not sure where to start'],chatCtx:{muscle:'To gain muscle: progressive volume and enough protein (1.6-2g/kg). Do you have training experience?',fat:'For fat loss: caloric deficit + strength training. How many days can you train?',endurance:'For endurance: high rep ranges (15-20), short rest, compound movements.',strength:'For max strength: high loads (85-95% 1RM), low reps (1-5), long rest.',start:'Best to start with 3 days/week, compound exercises, moderate loads. Gym access?'},chatGym:'Where do you train?',chatOpts1:['Gym','Home','Outdoors'],chatGymR:'For gym: Chest+Triceps, Back+Biceps, Legs+Core rotation is ideal.',chatHomeR:'Home works great with bodyweight and basic dumbbells: squats, dips, pull-ups, planks.',chatOutR:'Outdoor functional circuits with calisthenic bars and bodyweight are very complete.',chatDays:'How many days are you available?',chatOpts2:['2-3 days','4 days','5-6 days'],chatOff:"That's outside my area. I'm a training and sports nutrition assistant. What gym topic can I help with?",toastDone:'Workout complete',toastSerie:'Set done',toastBadTime:'Max 59 minutes',toastApplied:'Time set',toastNeedGoal:'Select a goal first',toastNeedMuscle:'Select a muscle group',freqOpts:['Sedentary','1-2 days/week','3-4 days/week','5-6 days/week','Every day (athlete)'],sexOpts:['Male','Female'],routBadges:{masa:'HYPERTROPHY',grasa:'FAT BURN',mant:'MAINTENANCE'},routColors:{masa:'var(--acc)',grasa:'var(--acc3)',mant:'var(--acc4)'},routBadgeBg:{masa:'rgba(185,255,75,.15)',grasa:'rgba(255,107,75,.15)',mant:'rgba(75,159,255,.15)'},routDots:{masa:'#b9ff4b',grasa:'#ff6b4b',mant:'#4b9fff'}},fr:{nav:['Routines','Minuterie','Corps','Contact'],tPre:"AUJOURD'HUI TU T'ENTRAÎNES",tStat:'Temps de ',phrases:["construire ta meilleure version","dépasser tes limites","devenir plus fort","atteindre tes objectifs","battre chaque record"],goals:[{key:'masa',label:'Gagner de la masse',cls:'',desc:"Hypertrophie: volume élevé, charges modérées-hautes (70-85% 1RM), repos 60-90s. Séries: 4. Rép: 8-12."},{key:'grasa',label:'Perdre de la graisse',cls:'goal-fat',desc:'Circuit métabolique: haute densité de travail, peu de repos. Séries: 3. Rép: 12-15.'},{key:'mant',label:'Maintien',cls:'goal-mant',desc:'Équilibre force/volume. Intensité modérée. Séries: 3. Rép: 10-12.'}],muscles:['Poitrine','Dos','Épaules','Biceps','Triceps','Jambes','Core','Full Body'],weekMuscleOrder:{1:['Poitrine','Dos','Jambes'],2:['Poitrine','Dos','Jambes','Épaules'],3:['Poitrine','Dos','Jambes','Épaules','Biceps'],4:['Poitrine','Dos','Jambes','Épaules','Triceps','Biceps'],5:['Poitrine','Dos','Jambes','Épaules','Biceps','Triceps'],6:['Poitrine','Dos','Jambes','Épaules','Biceps','Triceps'],7:['Full Body','Poitrine','Dos','Jambes','Épaules','Biceps','Triceps']},restDay:'Repos actif',restNote:'Mobilité et étirements légers — 20-30 min',lblMeta:'Votre objectif',lblMetaWeek:"Objectif du plan",lblMuscle:'Groupe musculaire',genBtn:'GÉNÉRER LA ROUTINE',lo1:'Routine quotidienne',ld1:'Choisissez votre objectif et groupe musculaire',lb1:'Générer',lo2:'Routine hebdomadaire',ld2:'Sélectionnez les jours et générez automatiquement',lb2:'Planifier',lo3:'Personnalisée',ld3:"Assistant d'entraînement",lb3:'Ouvrir',weekTitle:"Jours d'entraînement",weekSub:"Sélectionnez les jours d'entraînement. La routine est générée automatiquement.",weekDays:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],timer:'Minuterie de repos',start:'Démarrer',pause:'Pause',reset:'Réinitialiser',lblCustom:'Personnalisé :',setCustomBtn:'Appliquer',modeDown:'Compte à rebours',modeCount:'Chronomètre',t2Pre:'CONTRÔLE DU TEMPS',t2Stat:'Gérez votre ',t3Pre:'ANALYSE CORPORELLE',t3Stat:'Connaissez votre ',lPeso:'Poids (kg)',lAltura:'Taille (cm)',lEdad:'Âge',lSexo:'Sexe biologique',lFreq:"Fréquence d'entraînement",imcCats:['Insuffisance','Normal','Surpoids','Obésité'],imcMsgs:{low:"Votre IMC indique un poids insuffisant. Avec une haute fréquence cela peut refléter une masse musculaire élevée.",normal:'Votre composition est dans une plage saine pour votre profil.',over:'Votre IMC indique un surpoids, mais chez les personnes musclées cela est fréquent.',obese:'Consultez un professionnel de santé pour une analyse détaillée.'},cals:"Calories d'entretien estimées",tmrNote:"L'IMC est un indicateur général. Chez les personnes musclées il peut ne pas refléter la composition réelle.",cPre:'CONTACT',cSub:"Plateforme de suivi d'entraînement. Contactez-nous pour le support ou toute question.",waLbl:'WhatsApp',mailLbl:'E-mail',devTagLbl:'Développé par',devRole:'Ingénieur en Systèmes et Télécommunications · Développement de plateformes numériques à fort impact. Contactez-moi si vous souhaitez une solution similaire.',portLbl:'Portfolio',copy:'Tous droits réservés',chatT:"Assistant d'entraînement",chatSend:'Envoyer',chatInpPh:'Écrivez ici...',chatWelcome:"Bonjour. Je suis votre assistant entraînement. Dites-moi ce que vous cherchez.",chatOpts0:["Gagner du muscle","Perdre du gras","Plus d'endurance","Force maximale","Je ne sais pas par où commencer"],chatCtx:{muscle:'Pour gagner du muscle: volume progressif et protéines (1,6-2g/kg).',fat:'Pour perdre du gras: déficit calorique + musculation.',endurance:'Pour l\'endurance: répétitions élevées (15-20), peu de repos.',strength:'Pour la force maximale: charges élevées (85-95% 1RM), faibles répétitions.',start:'Commencez par 3 jours/semaine, exercices de base.'},chatGym:'Où vous entraînez-vous ?',chatOpts1:['Salle','Maison','Extérieur'],chatGymR:'Pour la salle: Poitrine+Triceps, Dos+Biceps, Jambes+Core en rotation.',chatHomeR:'À domicile: poids du corps et haltères.',chatOutR:'En extérieur: circuits fonctionnels avec barres de calisthenics.',chatDays:'Combien de jours êtes-vous disponible ?',chatOpts2:['2-3 jours','4 jours','5-6 jours'],chatOff:'Cela sort de mon domaine. Je suis spécialisé en entraînement et nutrition.',toastDone:'Entraînement terminé',toastSerie:'Série terminée',toastBadTime:'Maximum 59 minutes',toastApplied:'Temps appliqué',toastNeedGoal:'Sélectionnez un objectif',toastNeedMuscle:'Sélectionnez un groupe musculaire',freqOpts:['Sédentaire','1-2 jours/semaine','3-4 jours/semaine','5-6 jours/semaine','Tous les jours (athlète)'],sexOpts:['Masculin','Féminin'],routBadges:{masa:'HYPERTROPHIE',grasa:'BRÛLE-GRAISSES',mant:'MAINTIEN'},routColors:{masa:'var(--acc)',grasa:'var(--acc3)',mant:'var(--acc4)'},routBadgeBg:{masa:'rgba(185,255,75,.15)',grasa:'rgba(255,107,75,.15)',mant:'rgba(75,159,255,.15)'},routDots:{masa:'#b9ff4b',grasa:'#ff6b4b',mant:'#4b9fff'}}};
+const DB={Pecho:{masa:['Press banca plano 4x8','Press banca inclinado 4x10','Aperturas con mancuernas 3x12','Fondos en paralelas 3x10','Cruce de poleas 3x15','Press mancuernas plano 4x10'],grasa:['Press banca plano 3x15','Fondos en paralelas 3x15','Aperturas 3x15','Cruce de poleas 3x20','Press inclinado mancuernas 3x15','Flexiones explosivas 3x15'],mant:['Press banca plano 3x10','Press inclinado 3x12','Aperturas 3x12','Fondos 3x12','Cruce de poleas 3x15','Press mancuernas 3x10']},Espalda:{masa:['Peso muerto 4x6','Dominadas lastradas 4x8','Remo con barra 4x8','Jalón al pecho 4x10','Remo en polea baja 3x10','Pullover 3x12'],grasa:['Dominadas 3x12','Remo con mancuernas 3x15','Jalón al pecho 3x15','Remo en polea 3x15','Hiperextensiones 3x15','Face pull 3x20'],mant:['Peso muerto 3x8','Dominadas 3x10','Remo con barra 3x10','Jalón al pecho 3x12','Remo en polea 3x12','Pullover 3x12']},Hombros:{masa:['Press militar 4x8','Press Arnold 4x10','Elevaciones laterales 4x12','Pájaro con mancuernas 3x12','Elevaciones frontales 3x12','Face pull 3x15'],grasa:['Press militar 3x15','Elevaciones laterales 3x15','Pájaro 3x15','Face pull 3x20','Elevaciones frontales 3x15','Press alterno 3x15'],mant:['Press militar 3x10','Elevaciones laterales 3x12','Press Arnold 3x10','Pájaro 3x12','Face pull 3x15','Elevaciones frontales 3x12']},Bíceps:{masa:['Curl barra EZ 4x8','Curl alterno mancuernas 4x10','Curl martillo 3x10','Curl en polea 3x12','Curl Scott 3x10','Curl concentrado 3x12'],grasa:['Curl con barra 3x15','Curl alterno 3x15','Curl martillo 3x15','Curl en polea 3x20','21s 3x7-7-7','Curl Scott 3x15'],mant:['Curl con barra 3x10','Curl alterno 3x12','Curl martillo 3x10','Curl en polea 3x12','Curl Scott 3x10','Curl concentrado 3x12']},Tríceps:{masa:['Press francés 4x8','Press cerrado 4x8','Extensión polea alta 4x10','Fondos lastrados 3x10','Kickback 3x12','Extensión sobre cabeza 3x10'],grasa:['Extensión en polea 3x15','Fondos entre bancos 3x15','Kickback 3x15','Press cerrado 3x15','Extensión sobre cabeza 3x15','Press francés 3x12'],mant:['Press francés 3x10','Press cerrado 3x10','Extensión en polea 3x12','Fondos 3x12','Kickback 3x12','Extensión sobre cabeza 3x10']},Piernas:{masa:['Sentadilla trasera 4x6','Prensa de piernas 4x10','Peso muerto rumano 4x8','Extensión cuádriceps 3x12','Curl femoral 3x12','Elevación de talones 4x15'],grasa:['Sentadilla goblet 3x15','Zancadas alternadas 3x15','Prensa 3x15','Curl femoral 3x15','Extensión cuádriceps 3x15','Saltos en sentadilla 3x15'],mant:['Sentadilla trasera 3x10','Prensa 3x12','Peso muerto rumano 3x10','Extensión cuádriceps 3x12','Curl femoral 3x12','Elevación de talones 3x15']},Core:{masa:['Plancha con peso 4x45s','Crunch con cable 4x12','Rueda abdominal 4x10','Elevación piernas barra 3x12','Russian twist con disco 3x15','Plancha lateral 3x30s'],grasa:['Plancha 3x60s','Mountain climbers 3x30','Crunch bicicleta 3x20','Elevación de piernas 3x15','Russian twist 3x20','Burpees 3x15'],mant:['Plancha 3x45s','Crunch 3x15','Rueda abdominal 3x10','Elevación piernas 3x12','Russian twist 3x15','Plancha lateral 3x30s']},'Full Body':{masa:['Sentadilla trasera 4x6','Press banca plano 4x8','Peso muerto 4x5','Dominadas 4x8','Press militar 3x8','Remo con barra 3x10'],grasa:['Burpees 3x15','Sentadilla goblet 3x15','Flexiones 3x15','Remo mancuernas 3x15','Zancadas 3x15','Mountain climbers 3x20'],mant:['Sentadilla 3x10','Press banca 3x10','Dominadas 3x10','Peso muerto 3x8','Press militar 3x10','Remo con barra 3x10']},Chest:{masa:['Flat bench press 4x8','Incline bench press 4x10','Dumbbell flyes 3x12','Dips 3x10','Cable crossover 3x15','Flat dumbbell press 4x10'],grasa:['Flat bench press 3x15','Dips 3x15','Dumbbell flyes 3x15','Cable crossover 3x20','Incline DB press 3x15','Explosive push-ups 3x15'],mant:['Flat bench press 3x10','Incline press 3x12','Dumbbell flyes 3x12','Dips 3x12','Cable crossover 3x15','Dumbbell press 3x10']},Back:{masa:['Deadlift 4x6','Weighted pull-ups 4x8','Barbell row 4x8','Lat pulldown 4x10','Seated cable row 3x10','Pullover 3x12'],grasa:['Pull-ups 3x12','Dumbbell row 3x15','Lat pulldown 3x15','Cable row 3x15','Hyperextensions 3x15','Face pull 3x20'],mant:['Deadlift 3x8','Pull-ups 3x10','Barbell row 3x10','Lat pulldown 3x12','Cable row 3x12','Pullover 3x12']},Shoulders:{masa:['Overhead press 4x8','Arnold press 4x10','Lateral raises 4x12','Reverse fly 3x12','Front raises 3x12','Face pull 3x15'],grasa:['Overhead press 3x15','Lateral raises 3x15','Reverse fly 3x15','Face pull 3x20','Front raises 3x15','Alt DB press 3x15'],mant:['Overhead press 3x10','Lateral raises 3x12','Arnold press 3x10','Reverse fly 3x12','Face pull 3x15','Front raises 3x12']},Biceps:{masa:['EZ bar curl 4x8','Alt DB curl 4x10','Hammer curl 3x10','Cable curl 3x12','Scott curl 3x10','Concentration curl 3x12'],grasa:['Barbell curl 3x15','Alternating curl 3x15','Hammer curl 3x15','Cable curl 3x20','21s 3x7-7-7','Scott curl 3x15'],mant:['Barbell curl 3x10','Alternating curl 3x12','Hammer curl 3x10','Cable curl 3x12','Scott curl 3x10','Concentration curl 3x12']},Triceps:{masa:['French press 4x8','Close grip bench 4x8','Tricep pushdown 4x10','Weighted dips 3x10','Kickback 3x12','Overhead extension 3x10'],grasa:['Tricep pushdown 3x15','Bench dips 3x15','Kickback 3x15','Close grip bench 3x15','Overhead extension 3x15','French press 3x12'],mant:['French press 3x10','Close grip bench 3x10','Tricep pushdown 3x12','Bench dips 3x12','Kickback 3x12','Overhead extension 3x10']},Legs:{masa:['Back squat 4x6','Leg press 4x10','Romanian DL 4x8','Leg extension 3x12','Leg curl 3x12','Calf raises 4x15'],grasa:['Goblet squat 3x15','Alt lunges 3x15','Leg press 3x15','Leg curl 3x15','Leg extension 3x15','Jump squats 3x15'],mant:['Back squat 3x10','Leg press 3x12','Romanian DL 3x10','Leg extension 3x12','Leg curl 3x12','Calf raises 3x15']},Core:{masa:['Weighted plank 4x45s','Cable crunch 4x12','Ab wheel 4x10','Hanging leg raises 3x12','Weighted Russian twist 3x15','Side plank 3x30s'],grasa:['Plank 3x60s','Mountain climbers 3x30','Bicycle crunch 3x20','Leg raises 3x15','Russian twist 3x20','Burpees 3x15'],mant:['Plank 3x45s','Crunches 3x15','Ab wheel 3x10','Leg raises 3x12','Russian twist 3x15','Side plank 3x30s']},'Full Body':{masa:['Back squat 4x6','Flat bench press 4x8','Deadlift 4x5','Pull-ups 4x8','Overhead press 3x8','Barbell row 3x10'],grasa:['Burpees 3x15','Goblet squat 3x15','Push-ups 3x15','DB row 3x15','Lunges 3x15','Mountain climbers 3x20'],mant:['Squat 3x10','Bench press 3x10','Pull-ups 3x10','Deadlift 3x8','Overhead press 3x10','Barbell row 3x10']},Poitrine:{masa:['Développé couché 4x8','Développé incliné 4x10','Écarté haltères 3x12','Dips 3x10','Croisé poulies 3x15','Développé haltères plat 4x10'],grasa:['Développé couché 3x15','Dips 3x15','Écarté 3x15','Croisé poulies 3x20','Développé incliné haltères 3x15','Pompes explosives 3x15'],mant:['Développé couché 3x10','Développé incliné 3x12','Écarté 3x12','Dips 3x12','Croisé poulies 3x15','Développé haltères 3x10']},Dos:{masa:['Soulevé de terre 4x6','Tractions lestées 4x8','Rowing barre 4x8','Tirage poitrine 4x10','Rowing poulie basse 3x10','Pullover 3x12'],grasa:['Tractions 3x12','Rowing haltères 3x15','Tirage poitrine 3x15','Rowing poulie 3x15','Hyperextensions 3x15','Face pull 3x20'],mant:['Soulevé de terre 3x8','Tractions 3x10','Rowing barre 3x10','Tirage poitrine 3x12','Rowing poulie 3x12','Pullover 3x12']},Épaules:{masa:['Développé militaire 4x8','Presse Arnold 4x10','Élévations latérales 4x12','Oiseau 3x12','Élévations frontales 3x12','Face pull 3x15'],grasa:['Développé militaire 3x15','Élévations latérales 3x15','Oiseau 3x15','Face pull 3x20','Élévations frontales 3x15','Presse haltères alterné 3x15'],mant:['Développé militaire 3x10','Élévations latérales 3x12','Presse Arnold 3x10','Oiseau 3x12','Face pull 3x15','Élévations frontales 3x12']},Jambes:{masa:['Squat arrière 4x6','Presse jambes 4x10','Soulevé roumain 4x8','Extension quadriceps 3x12','Leg curl 3x12','Mollets debout 4x15'],grasa:['Squat goblet 3x15','Fentes alternées 3x15','Presse jambes 3x15','Leg curl 3x15','Extension quadriceps 3x15','Squats sautés 3x15'],mant:['Squat arrière 3x10','Presse jambes 3x12','Soulevé roumain 3x10','Extension quadriceps 3x12','Leg curl 3x12','Mollets 3x15']}};
+let lang='es',selMeta=null,selMuscle=null,selMetaWeek=null,curMode=null;
+let tSec=0,tRun=false,tInt=null,tPre=0,tMode='down';
+let phIdx=0,phChar=0,phDel=false,phInt=null;
+let genChecked={},genTotal=0;
+let weekActive={},weekDayChecked={};
+let chatStep=0,chatGoal=null,chatPlace=null;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function tDD(){document.getElementById('langDD').classList.toggle('open')}
+document.addEventListener('click',e=>{if(!e.target.closest('.lang-w'))document.getElementById('langDD').classList.remove('open')});
+function setL(l){lang=l;selMeta=null;selMuscle=null;selMetaWeek=null;weekActive={};weekDayChecked={};document.getElementById('langDD').classList.remove('open');document.getElementById('flagD').textContent=l.toUpperCase();document.querySelectorAll('.lang-o').forEach((o,i)=>o.classList.toggle('on',['es','en','fr'][i]===l));clearInterval(phInt);phIdx=0;phChar=0;phDel=false;startTicker();renderAll()}
+function goPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.nl').forEach(x=>x.classList.remove('on'));document.getElementById('pg-'+p).classList.add('on');const pages=['rutinas','tiempo','cuerpo','contacto'];document.querySelectorAll('.nl')[pages.indexOf(p)].classList.add('on')}
+function startTicker(){const t=TR[lang];document.getElementById('tPre').textContent=t.tPre;document.getElementById('tStat').textContent=t.tStat;const dyn=document.getElementById('tDyn');let phrase=t.phrases[phIdx];clearInterval(phInt);phInt=setInterval(()=>{if(!phDel){phChar++;dyn.textContent=phrase.slice(0,phChar);if(phChar>=phrase.length)setTimeout(()=>{phDel=true},2800);}else{phChar--;dyn.textContent=phrase.slice(0,phChar);if(phChar<=0){phDel=false;phIdx=(phIdx+1)%t.phrases.length;phrase=t.phrases[phIdx]}}},phDel?65:110)}
+function renderNav(){const t=TR[lang];const pages=['rutinas','tiempo','cuerpo','contacto'];document.getElementById('navLinks').innerHTML=t.nav.map((n,i)=>`<div class="nl ${i===0?'on':''}" onclick="goPage('${pages[i]}')">${n}</div>`).join('')}
+function showMode(m){['diaria','semanal','chat'].forEach(x=>document.getElementById('mode'+x.charAt(0).toUpperCase()+x.slice(1)).style.display='none');curMode=m;document.getElementById('mode'+m.charAt(0).toUpperCase()+m.slice(1)).style.display='block';if(m==='semanal')renderWeekSel();if(m==='chat'){chatStep=0;chatGoal=null;chatPlace=null;initChat();}}
+function renderMetaChips(){const t=TR[lang];document.getElementById('metaChips').innerHTML=t.goals.map(g=>`<div class="chip ${g.cls} ${selMeta===g.key?'on':''}" onclick="selectMeta('${g.key}')">${g.label}</div>`).join('');const desc=document.getElementById('metaDesc');if(selMeta){const g=t.goals.find(x=>x.key===selMeta);desc.textContent=g?g.desc:'';desc.style.display='block';desc.style.borderLeftColor=selMeta==='masa'?'var(--acc)':selMeta==='grasa'?'var(--acc3)':'var(--acc4)';}else desc.style.display='none'}
+function selectMeta(k){selMeta=k;selMuscle=null;renderMetaChips();renderMuscleChips();document.getElementById('routOut').style.display='none';genChecked={};genTotal=0}
+function renderMuscleChips(){const t=TR[lang];document.getElementById('muscleChips').innerHTML=t.muscles.map(m=>`<div class="chip ${selMuscle===m?'on':''}" onclick="selectMuscle('${m}')">${m}</div>`).join('')}
+function selectMuscle(m){selMuscle=m;renderMuscleChips();document.getElementById('routOut').style.display='none';genChecked={};genTotal=0}
+function genRoutine(){const t=TR[lang];if(!selMeta){toast(t.toastNeedGoal);return}if(!selMuscle){toast(t.toastNeedMuscle);return}const exData=DB[selMuscle];if(!exData)return;const exList=exData[selMeta]||exData['masa'];genTotal=exList.length;genChecked={};const col=t.routColors[selMeta];const bg=t.routBadgeBg[selMeta];document.getElementById('routTitle').textContent=selMuscle;document.getElementById('routTitle').style.color=col;document.getElementById('routBadge').textContent=t.routBadges[selMeta];document.getElementById('routBadge').style.color=col;document.getElementById('routBadge').style.background=bg;document.getElementById('routList').innerHTML=exList.map((ex,i)=>`<div class="rout-ex" id="rex${i}"><span class="rout-num">${String(i+1).padStart(2,'0')}</span><span class="rout-name">${ex}</span><div class="rout-chk" id="rchk${i}" onclick="togRex(${i})"><i class="ti ti-check" aria-hidden="true" style="opacity:0"></i></div></div>`).join('');document.getElementById('rProg').style.width='0%';document.getElementById('rProgTxt').textContent=`0/${genTotal}`;document.getElementById('routOut').style.display='block'}
+function togRex(i){genChecked[i]=!genChecked[i];const chk=document.getElementById('rchk'+i);chk.classList.toggle('done',genChecked[i]);chk.querySelector('i').style.opacity=genChecked[i]?'1':'0';document.getElementById('rex'+i).style.opacity=genChecked[i]?'.4':'1';const done=Object.values(genChecked).filter(Boolean).length;document.getElementById('rProg').style.width=Math.round(done/genTotal*100)+'%';document.getElementById('rProgTxt').textContent=`${done}/${genTotal}`;toast(done===genTotal?TR[lang].toastDone:TR[lang].toastSerie)}
+function renderMetaWeekChips(){const t=TR[lang];document.getElementById('metaWeekChips').innerHTML=t.goals.map(g=>`<div class="chip ${g.cls} ${selMetaWeek===g.key?'on':''}" onclick="selectMetaWeek('${g.key}')">${g.label}</div>`).join('')}
+function selectMetaWeek(k){selMetaWeek=k;renderMetaWeekChips();renderWeekSel()}
+function renderWeekSel(){const t=TR[lang];document.getElementById('weekDaysSel').innerHTML=t.weekDays.map((d,i)=>`<div class="wd ${weekActive[i]?'on':''}" onclick="toggleWeekDay(${i})"><div class="wd-n">${d}</div><div class="wd-ico"><i class="ti ti-${weekActive[i]?'check':'plus'}" aria-hidden="true"></i></div></div>`).join('');generateWeekPlan()}
+function toggleWeekDay(i){weekActive[i]=!weekActive[i];if(!weekActive[i])delete weekDayChecked[i];renderWeekSel()}
+function generateWeekPlan(){const t=TR[lang];const out=document.getElementById('weekPlanOut');const activeDays=Object.keys(weekActive).filter(k=>weekActive[k]).map(Number).sort((a,b)=>a-b);if(activeDays.length===0){out.innerHTML='';return}if(!selMetaWeek){out.innerHTML=`<p style="font-size:12px;color:var(--txt3);text-align:center;padding:1rem">${t.toastNeedGoal}</p>`;return}const goal=selMetaWeek;const col=t.routColors[goal];const bg=t.routBadgeBg[goal];const dot=t.routDots[goal];const badge=t.routBadges[goal];const muscleOrder=t.weekMuscleOrder[activeDays.length]||t.weekMuscleOrder[7];const allDays=t.weekDays;let muscleIdx=0;const plan=[];for(let i=0;i<7;i++){if(weekActive[i]){const muscle=muscleOrder[muscleIdx%muscleOrder.length];muscleIdx++;plan.push({dayIdx:i,dayName:allDays[i],isRest:false,muscle,exs:DB[muscle]?DB[muscle][goal]||DB[muscle]['masa']:[]})}else{plan.push({dayIdx:i,dayName:allDays[i],isRest:true,muscle:null,exs:[]})}}out.innerHTML=`<div class="week-plan">${plan.map((day)=>{if(day.isRest)return`<div class="wday-card rest"><div class="wday-hdr" style="cursor:default"><div class="wday-dot" style="background:var(--txt3)"></div><div class="wday-label" style="color:var(--txt3)">${day.dayName}</div><div class="wday-muscle" style="font-size:11px;color:var(--txt3)">${t.restDay}</div><div style="font-size:11px;color:var(--txt3);font-style:italic">${t.restNote}</div></div></div>`;const cid=`wc_${day.dayIdx}`;return`<div class="wday-card"><div class="wday-hdr" onclick="toggleDayDetail('${cid}')"><div class="wday-dot" style="background:${dot}"></div><div class="wday-label">${day.dayName}</div><div class="wday-muscle">${day.muscle}</div><div class="wday-badge" style="color:${col};background:${bg}">${badge}</div><i class="ti ti-chevron-down wday-chevron" id="chev_${cid}" aria-hidden="true"></i></div><div class="wday-exs" id="${cid}">${day.exs.map((ex,ei)=>`<div class="wday-ex" id="wex_${day.dayIdx}_${ei}"><span class="wday-ex-num">${String(ei+1).padStart(2,'0')}</span><span style="flex:1">${ex}</span><div class="wday-ex-chk" id="wchk_${day.dayIdx}_${ei}" onclick="togWEx(${day.dayIdx},${ei},${day.exs.length})"><i class="ti ti-check" aria-hidden="true" style="opacity:0;font-size:10px"></i></div></div>`).join('')}</div></div>`}).join('')}</div>`}
+function toggleDayDetail(cid){const el=document.getElementById(cid);const chev=document.getElementById('chev_'+cid);if(!el)return;const open=el.classList.toggle('open');if(chev)chev.classList.toggle('open',open)}
+function togWEx(dayIdx,ei,total){if(!weekDayChecked[dayIdx])weekDayChecked[dayIdx]={};weekDayChecked[dayIdx][ei]=!weekDayChecked[dayIdx][ei];const chk=document.getElementById(`wchk_${dayIdx}_${ei}`);const row=document.getElementById(`wex_${dayIdx}_${ei}`);if(chk){chk.classList.toggle('done',weekDayChecked[dayIdx][ei]);chk.querySelector('i').style.opacity=weekDayChecked[dayIdx][ei]?'1':'0';}if(row)row.style.opacity=weekDayChecked[dayIdx][ei]?'.4':'1';const done=Object.values(weekDayChecked[dayIdx]).filter(Boolean).length;toast(done===total?TR[lang].toastDone:TR[lang].toastSerie)}
+const GYM_KW=/gym|músculo|musculo|entrena|rutina|ejercicio|serie|repetici|proteína|proteina|cardio|fuerza|resistencia|dieta|caloria|caloría|grasa|squat|press|remo|dominada|sentadilla|bícep|tricep|bicep|muscle|train|workout|routine|exercise|weight|protein|strength|diet|calorie|fat|entraîn|protéine|séries|gainage|développé/i;
+function initChat(){const t=TR[lang];document.getElementById('chatMsgs').innerHTML='';document.getElementById('chatInp').placeholder=t.chatInpPh;document.getElementById('chatSend').textContent=t.chatSend;botMsg(t.chatWelcome);showOpts(t.chatOpts0);chatStep=0}
+function botMsg(txt){const msgs=document.getElementById('chatMsgs');const d=document.createElement('div');d.className='msg bot';d.textContent=txt;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function userMsg(txt){const msgs=document.getElementById('chatMsgs');const d=document.createElement('div');d.className='msg user';d.textContent=txt;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function showOpts(opts){document.getElementById('chatOpts').innerHTML=(opts||[]).map(o=>`<div class="copt" onclick="optClick(this.textContent)">${o}</div>`).join('')}
+function optClick(val){userMsg(val);document.getElementById('chatOpts').innerHTML='';const t=TR[lang];const v=val.toLowerCase();setTimeout(()=>{if(chatStep===0){if(v.includes('muscul')||v.includes('muscle')||v.includes('ganar')||v.includes('gain')||v.includes('gagner')||v.includes('masse')){chatGoal='muscle';botMsg(t.chatCtx.muscle)}else if(v.includes('gras')||v.includes('fat')||v.includes('perder')||v.includes('lose')||v.includes('perdre')||v.includes('graisse')){chatGoal='fat';botMsg(t.chatCtx.fat)}else if(v.includes('resist')||v.includes('endur')){chatGoal='endurance';botMsg(t.chatCtx.endurance)}else if(v.includes('fuerza')||v.includes('strength')||v.includes('force')||v.includes('max')){chatGoal='strength';botMsg(t.chatCtx.strength)}else{chatGoal='start';botMsg(t.chatCtx.start)}chatStep=1;setTimeout(()=>{botMsg(t.chatGym);showOpts(t.chatOpts1)},900)}else if(chatStep===1){chatPlace=v.includes('gym')||v.includes('salle')?'gym':v.includes('home')||v.includes('casa')||v.includes('maison')?'home':'out';chatStep=2;setTimeout(()=>{botMsg(chatPlace==='gym'?t.chatGymR:chatPlace==='home'?t.chatHomeR:t.chatOutR);setTimeout(()=>{botMsg(t.chatDays);showOpts(t.chatOpts2)},700)},800)}else if(chatStep===2){chatStep=3;const rec=lang==='es'?`Con ${val} disponibles te recomiendo una distribución que maximice tu recuperación. 3 días: Push/Pull/Legs. 4+: grupos musculares específicos. ¿Quieres que elabore el plan completo?`:lang==='en'?`With ${val} available I recommend a split that maximizes recovery. 3 days: Push/Pull/Legs. 4+: specific muscle groups. Want the full plan?`:`Avec ${val} disponibles je recommande un programme qui maximise la récupération.`;setTimeout(()=>botMsg(rec),400)}},400)}
+function sendMsg(){const inp=document.getElementById('chatInp');const val=inp.value.trim();if(!val)return;inp.value='';userMsg(val);document.getElementById('chatOpts').innerHTML='';const t=TR[lang];setTimeout(()=>{if(!GYM_KW.test(val)){botMsg(t.chatOff);return}const v=val.toLowerCase();if(v.includes('press')||v.includes('banca')||v.includes('bench')||v.includes('développé'))botMsg(lang==='es'?'El press de banca trabaja principalmente el pecho, con activación secundaria de hombros y tríceps. Incluye variantes plano, inclinado y declinado para maximizar el desarrollo.':lang==='en'?'Bench press primarily targets chest with secondary shoulder and tricep activation. Include flat, incline and decline variants.':'Le développé couché cible la poitrine avec activation secondaire des épaules et triceps.');else if(v.includes('proteína')||v.includes('proteina')||v.includes('protein')||v.includes('protéine'))botMsg(lang==='es'?'La ingesta óptima para ganancia muscular es 1.6-2.2g por kg de peso corporal al día. Distribúyela en 4-5 comidas para maximizar la síntesis proteica.':lang==='en'?'Optimal intake for muscle gain is 1.6-2.2g/kg body weight per day. Distribute across 4-5 meals for maximum protein synthesis.':'L\'apport optimal est 1,6-2,2g/kg par jour. Répartir sur 4-5 repas.');else if(v.includes('cardio'))botMsg(lang==='es'?'Para preservar músculo prioriza HIIT (20-30 min) sobre cardio estable. Hazlo después de pesas o en días separados.':lang==='en'?'To preserve muscle prioritize HIIT (20-30 min) over steady-state. Do it after weights or on separate days.':'Pour préserver le muscle privilégiez le HIIT. Faites-le après la musculation ou des jours séparés.');else if(v.includes('dormir')||v.includes('sleep')||v.includes('sommeil'))botMsg(lang==='es'?'El sueño es fundamental: la mayor liberación de hormona de crecimiento ocurre en sueño profundo. Apunta a 7-9 horas con horario consistente.':lang==='en'?'Sleep is fundamental: the highest growth hormone release happens in deep sleep. Aim for 7-9 hours consistently.':'Le sommeil est fondamental. La plus grande libération d\'hormone de croissance pendant le sommeil profond. Visez 7-9 heures.');else botMsg(lang==='es'?'La clave del progreso es consistencia, sobrecarga progresiva y recuperación adecuada. ¿Algo más específico en lo que pueda ayudarte?':lang==='en'?'The key to progress: consistency, progressive overload and adequate recovery. Anything more specific I can help with?':'La clé: régularité, surcharge progressive et récupération. Quelque chose de plus spécifique ?')},500)}
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+function setTMode(m){tMode=m;resetTimer();document.getElementById('mtDown').classList.toggle('on',m==='down');document.getElementById('mtCount').classList.toggle('on',m==='count')}
+function toggleTimer(){tRun=!tRun;const t=TR[lang];const d=document.getElementById('tDisp');if(tRun){if(tMode==='down'&&tPre>0&&tSec===0)tSec=tPre;tInt=setInterval(()=>{if(tMode==='down'){tSec--;if(tSec<=0){tSec=0;clearInterval(tInt);tRun=false;updTimerUI();toast('Done!')}}else tSec++;document.getElementById('tDisp').textContent=fmt(tSec)},1000);document.getElementById('pIco').className='ti ti-player-pause';document.getElementById('pTxt').textContent=t.pause;d.className='tdisp run'}else{clearInterval(tInt);document.getElementById('pIco').className='ti ti-player-play';document.getElementById('pTxt').textContent=t.start;d.className='tdisp pau'}}
+function resetTimer(){clearInterval(tInt);tRun=false;tSec=0;tPre=0;document.getElementById('tDisp').textContent='00:00';document.getElementById('tDisp').className='tdisp';document.getElementById('pIco').className='ti ti-player-play';document.getElementById('pTxt').textContent=TR[lang].start;document.querySelectorAll('.pbtn').forEach(b=>b.classList.remove('on'))}
+function setP(s,btn){clearInterval(tInt);tRun=false;tPre=s;tSec=s;document.getElementById('tDisp').textContent=fmt(s);document.getElementById('tDisp').className='tdisp';document.getElementById('pIco').className='ti ti-player-play';document.getElementById('pTxt').textContent=TR[lang].start;document.querySelectorAll('.pbtn').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on')}
+function setCustom(){const t=TR[lang];const m=parseInt(document.getElementById('custMin').value)||0;const s=parseInt(document.getElementById('custSec').value)||0;if(m>59){toast(t.toastBadTime);return}const total=m*60+s;if(total<=0)return;clearInterval(tInt);tRun=false;tPre=total;tSec=total;document.getElementById('tDisp').textContent=fmt(total);document.getElementById('tDisp').className='tdisp';document.getElementById('pIco').className='ti ti-player-play';document.getElementById('pTxt').textContent=TR[lang].start;document.querySelectorAll('.pbtn').forEach(b=>b.classList.remove('on'));toast(t.toastApplied)}
+function updTimerUI(){document.getElementById('tDisp').className='tdisp';document.getElementById('pIco').className='ti ti-player-play';document.getElementById('pTxt').textContent=TR[lang].start}
+function calcIMC(){const p=parseFloat(document.getElementById('inPeso').value)||0;const h=parseFloat(document.getElementById('inAltura').value)||1;const edad=parseInt(document.getElementById('inEdad').value)||25;const sexo=document.getElementById('inSexo').value;const freq=parseInt(document.getElementById('inFreq').value);const hm=h/100;const imc=+(p/(hm*hm)).toFixed(1);const t=TR[lang];let cat,msg,col,pos;if(imc<18.5){cat=t.imcCats[0];msg=t.imcMsgs.low;col='var(--acc4)';pos=Math.max(4,imc/18.5*30)}else if(imc<25){cat=t.imcCats[1];msg=t.imcMsgs.normal;col='var(--acc)';pos=30+(imc-18.5)/(25-18.5)*25}else if(imc<30){cat=t.imcCats[2];msg=t.imcMsgs.over;col='var(--acc3)';pos=55+(imc-25)/5*20}else{cat=t.imcCats[3];msg=t.imcMsgs.obese;col='var(--acc3)';pos=Math.min(95,75+(imc-30)/10*20)}const mult=[1.2,1.375,1.55,1.725,1.9][freq];const bmr=sexo==='m'?(10*p+6.25*h-5*edad+5):(10*p+6.25*h-5*edad-161);const tdee=Math.round(bmr*mult);document.getElementById('imcResult').innerHTML=`<div class="imc-top"><div><div style="font-size:10px;color:var(--txt3);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">IMC</div><div class="imc-big" style="color:${col}">${imc}</div></div><div class="imc-info"><div class="imc-cat" style="color:${col}">${cat}</div><div class="imc-msg">${msg}</div></div></div><div class="imc-bar"><div class="imc-marker" style="left:${pos}%"></div></div><div class="imc-range-labels"><span>18.5</span><span>25</span><span>30</span><span>35+</span></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)"><div><div style="font-size:10px;color:var(--txt3);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px">${t.cals}</div><div style="font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--acc2)">${tdee}<span style="font-size:12px;color:var(--txt3);font-family:'Inter',sans-serif;font-weight:400"> kcal/día</span></div></div><div style="text-align:right;font-size:11px;color:var(--txt3);line-height:1.8">IMC ${imc} · ${sexo==='m'?'M':'F'} ${edad} años<br>${tdee} kcal/día</div></div><div class="ctx-note">${t.tmrNote}</div>`}
+function renderAll(){const t=TR[lang];renderNav();renderMetaChips();renderMuscleChips();renderMetaWeekChips();const map={lo1:'lo1',ld1:'ld1',lb1:'lb1',lo2:'lo2',ld2:'ld2',lb2:'lb2',lo3:'lo3',ld3:'ld3',lb3:'lb3',lblMeta:'lblMeta',lblMetaWeek:'lblMetaWeek',lblMuscle:'lblMuscle',genBtn:'genBtn',weekTitle:'lblWeekTitle',weekSub:'lblWeekSub',timer:'lblTimer',start:'pTxt',reset:'rTxt',lblCustom:'lblCustom',setCustomBtn:'setCustomBtn',modeDown:'mtDown',modeCount:'mtCount',t2Pre:'t2Pre',t2Stat:'t2Stat',t3Pre:'t3Pre',t3Stat:'t3Stat',lPeso:'lPeso',lAltura:'lAltura',lEdad:'lEdad',lSexo:'lSexo',lFreq:'lFreq',cPre:'cPre',cSub:'cSub',waLbl:'waLbl',mailLbl:'mailLbl',devTagLbl:'devTagLbl',devRole:'devRole',portLbl:'portLbl',chatT:'lblChatT',chatSend:'chatSend'};for(const[k,id]of Object.entries(map)){const el=document.getElementById(id);if(el&&t[k]!==undefined)el.textContent=t[k]}document.getElementById('copyLine').innerHTML=`&copy; 2025 David Puentes L&oacute;pez &middot; ${t.copy}`;document.getElementById('chatInp').placeholder=t.chatInpPh;const sx=document.getElementById('inSexo');if(sx)sx.innerHTML=t.sexOpts.map((o,i)=>`<option value="${['m','f'][i]}">${o}</option>`).join('');const fx=document.getElementById('inFreq');if(fx)fx.innerHTML=t.freqOpts.map((o,i)=>`<option value="${i}" ${i===3?'selected':''}>${o}</option>`).join('');if(curMode==='semanal')renderWeekSel();calcIMC()}
+startTicker();renderAll();
+</script>
+</body>
+</html>
